@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main>
+      <header id="header">
+        <h1>Expense &amp; Budget Visualizer</h1>
+      </header>
+      <section id="balance-section">
+        <p class="balance-label">Total Spent</p>
+        <span id="balance-amount">0.00</span>
+      </section>
+      <section id="form-section">
+        <form id="expense-form" novalidate>
+          <div class="form-group">
+            <label for="item-name">Item Name</label>
+            <input type="text" id="item-name" name="item-name" placeholder="e.g. Lunch" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" name="amount" placeholder="e.g. 45000" min="0" step="any" />
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="">-- Select Category --</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Fun">Fun</option>
+            </select>
+          </div>
+          <p id="form-error" hidden></p>
+          <button type="submit">+ Add Expense</button>
+        </form>
+      </section>
+      <section id="transaction-list">
+        <!-- Transaction items are dynamically rendered here by renderTransactionList() in app.js -->
+      </section>
+      <section id="chart-section">
+        <canvas id="expense-chart"></canvas>
+        <p id="chart-fallback" hidden>Chart unavailable. Please check your internet connection.</p>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

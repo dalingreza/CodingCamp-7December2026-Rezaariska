@@ -1,0 +1,401 @@
+/* Expense & Budget Visualizer Styles */
+
+/* ============================================================
+   1. CSS Custom Properties
+   ============================================================ */
+:root {
+  /* Category colours — match Chart.js dataset backgroundColor */
+  --color-food:      #FF6384;
+  --color-transport: #36A2EB;
+  --color-fun:       #FFCE56;
+
+  /* Primary accent */
+  --color-primary: #4A90E2;
+
+  /* Base palette */
+  --color-bg:         #F5F7FA;
+  --color-surface:    #FFFFFF;
+  --color-text:       #1A1A2E;
+  --color-text-muted: #6B7280;
+  --color-border:     #E2E8F0;
+
+  /* Typography */
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base: 1rem;
+  --line-height-base: 1.5;
+}
+
+/* ============================================================
+   2. Universal Box-Sizing Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   3. Base / Reset
+   ============================================================ */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  min-height: 44px;
+}
+
+input,
+select {
+  min-height: 44px;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+
+img,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* ============================================================
+   4. Layout — Mobile-first single column (all widths)
+      Desktop two-column override lives in task 12 (≥ 600 px)
+   ============================================================ */
+
+/* Page wrapper */
+main {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  padding: 1rem;
+  gap: 1.5rem;
+}
+
+/* ---- Header ---- */
+#header {
+  width: 100%;
+  text-align: center;
+  padding: 0.75rem 0;
+}
+
+#header h1 {
+  font-size: 1.25rem;
+  color: var(--color-primary);
+}
+
+/* ---- Balance card ---- */
+#balance-section {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  text-align: center;
+}
+
+.balance-label {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+#balance-amount {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-text);
+  word-break: break-all; /* prevents overflow on very long numbers */
+}
+
+/* ---- Input form ---- */
+#form-section {
+  width: 100%;
+}
+
+#expense-form {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+#expense-form button[type="submit"] {
+  width: 100%;
+  padding: 0.625rem 1rem;
+  background-color: var(--color-primary);
+  color: #fff;
+  border-radius: 0.375rem;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+/* ---- Transaction list ---- */
+#transaction-list {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  overflow-x: hidden;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+/* Each transaction row */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+/* Item name — grows to fill available space */
+.transaction-name {
+  flex: 1;
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Category badge — pill shape */
+.transaction-category {
+  flex-shrink: 0;
+  display: inline-block;
+  padding: 0.1875rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Per-category colours via data attribute */
+.transaction-category[data-category="Food"] {
+  background-color: var(--color-food);
+}
+
+.transaction-category[data-category="Transport"] {
+  background-color: var(--color-transport);
+}
+
+.transaction-category[data-category="Fun"] {
+  background-color: var(--color-fun);
+  color: var(--color-text); /* dark text on yellow */
+}
+
+/* Amount — monospace weight for alignment */
+.transaction-amount {
+  flex-shrink: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, "Cascadia Code", "Courier New", monospace;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* Delete button */
+.delete-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2.75rem; /* ≥ 44 px touch target satisfied by base reset min-height: 44px */
+  border-radius: 50%;
+  color: #E53E3E;
+  font-size: 1rem;
+  line-height: 1;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.delete-btn:hover,
+.delete-btn:focus-visible {
+  background-color: #FFF5F5;
+  color: #C53030;
+  outline: none;
+}
+
+/* Empty-state message */
+.empty-state {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  padding: 1rem 0;
+}
+
+/* ---- Chart section ---- */
+#chart-section {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  overflow-x: hidden;
+}
+
+#expense-chart {
+  width: 100% !important;
+  max-width: 100%;
+}
+
+#chart-fallback {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* ============================================================
+   5. Utility — Hidden state
+   ============================================================ */
+
+/* Used by JS to show/hide elements (e.g. #form-error) */
+.hidden {
+  display: none;
+}
+
+/* ============================================================
+   6. Form error message
+   ============================================================ */
+
+#form-error {
+  margin: 0;
+  padding: 0.375rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #E53E3E;
+}
+
+/* ============================================================
+   7. Desktop two-column layout (≥ 600 px)
+   ============================================================ */
+
+/*
+  DOM order inside <main>:
+    1. #header          (spans full width)
+    2. #balance-section (→ right column)
+    3. #form-section    (→ left column)
+    4. #transaction-list(→ left column)
+    5. #chart-section   (→ right column)
+
+  We use CSS Grid with two equal columns and assign each child
+  to the correct column via grid-column. #header always spans
+  both columns. `order` is not needed because grid placement
+  handles the visual re-ordering cleanly.
+*/
+
+@media (min-width: 600px) {
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+
+  /* Full-width header across both columns */
+  #header {
+    grid-column: 1 / -1;
+  }
+
+  /* Right column: balance card */
+  #balance-section {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  /* Left column: input form */
+  #form-section {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  /* Left column: transaction list (stacks below the form) */
+  #transaction-list {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  /* Right column: chart (stacks below balance card) */
+  #chart-section {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
